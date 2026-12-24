@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - GTA 6 Contest</title>
+
+    <style>
+        body {
+            background: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #00cc66;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #333333;
+        }
+
+        th {
+            color: #00cc66;
+        }
+
+        .fee {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .pay-button {
+            display: inline-block;
+            background: #00cc66;
+            color: #000000;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registration Successful!</h1>
+
+    <p>Welcome to the GTA 6 Contest.</p>
+
+    <h2>Leaderboard</h2>
+
+    <table>
+        <tr>
+            <th>Player</th>
+            <th>Points</th>
+        </tr>
+
+        {% for player in players %}
+        <tr>
+            <td>{{ player[0] }}</td>
+            <td>{{ player[1] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">No players yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="fee">
+        Entry Fee: $50
+    </div>
+
+    <p>Complete your entry payment to participate.</p>
+
+    <a href="/payment" class="pay-button">
+        MAKE PAYMENT
+    </a>
+
+</div>
+
+</body>
+</html>
+

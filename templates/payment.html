@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 6 Contest - Payment</title>
+	<style>
+    body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+    }
+
+    .payment-container {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 25px;
+        background-color: #111111;
+        border: 1px solid #333333;
+        border-radius: 12px;
+    }
+
+    input, select, button {
+        padding: 12px;
+        margin: 10px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: #00cc66;
+        color: black;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    img {
+        display: block;
+        margin: 20px auto;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+    <div class="payment-container">
+        <h1>GTA 6 Contest</h1>
+        <h2>Entry Fee Payment</h2>
+
+        <p>Entry Fee: <strong>$50 USD</strong></p>
+        <p>Nigerian participants pay the naira equivalent.</p>
+	<h3>International Payment - USDT</h3>
+
+<p>Amount: $50 USDT</p>
+<p>Network: TRON (TRC20)</p>
+
+<img src="/static/usdt_trc20_qr.png"
+     alt="USDT TRC20 QR Code"
+     width="200">
+
+<p>Wallet Address:</p>
+
+<input
+    type="text"
+    value="TQfNxbYK7rMLSnRKDFTgYoeuEnU1cerQEr"
+    readonly
+    onclick="this.select()">
+
+<p>Please send USDT using the TRC20 network only.</p>
+        <p>Payment submissions will remain pending until
+        the administrator verifies them.</p>
+
+        <form action="/payment" method="POST">
+
+            <label for="email">Registered Email:</label>
+            <input type="email" name="email"
+                   id="email" required>
+
+            <label for="payment_method">Payment Method:</label>
+            <select name="payment_method"
+                    id="payment_method" required>
+                <option value="">Select Method</option>
+                <option value="bank_transfer">
+                    Nigerian Bank Transfer
+                </option>
+                <option value="crypto">
+                    Cryptocurrency
+                </option>
+            </select>
+
+            <label for="transaction_reference">
+                Transaction Reference:
+            </label>
+            <input type="text"
+                   name="transaction_reference"
+                   id="transaction_reference"
+                   required>
+
+            <button type="submit">
+                Submit Payment Details
+            </button>
+        </form>
+    </div>
+</body>
+</html>
+          

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 6 Admin Dashboard</title>
+
+    <style>
+        body {
+            background: #10001f;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff00ff;
+        }
+
+        .player {
+            background: #24003d;
+            padding: 15px;
+            margin: 15px auto;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #ff00ff;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>GTA 6 ADMIN DASHBOARD</h1>
+
+    <h2>Registered Players</h2>
+
+    {% for player in players %}
+
+    <div class="player">
+
+        <h3>{{ player[1] }}</h3>
+
+        <p>Current Points: {{ player[2] }}</p>
+
+        <form action="/award" method="POST">
+
+            <input type="hidden"
+                   name="player_id"
+                   value="{{ player[0] }}">
+
+            <input type="number"
+                   name="points"
+                   min="1"
+                   max="200"
+                   placeholder="Points to award"
+                   required>
+
+            <button type="submit">Award Points</button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+<h2>Payment Verification</h2>
+
+{% for payment in payments %}
+
+<div class="player">
+    <h3>{{ payment[1] }}</h3>
+
+    <p>Email: {{ payment[2] }}</p>
+    <p>Method: {{ payment[3] }}</p>
+    <p>Transaction Reference: {{ payment[4] }}</p>
+    <p>Status: {{ payment[5] }}</p>
+    <p>Submitted: {{ payment[6] }}</p>
+
+    {% if payment[5] == "PENDING" %}
+    <form action="/verify-payment" method="POST">
+        <input type="hidden"
+               name="payment_id"
+               value="{{ payment[0] }}">
+
+        <button type="submit">
+            Approve Payment
+        </button>
+    </form>
+    {% endif %}
+</div>
+
+{% else %}
+<p>No payment submissions yet.</p>
+{% endfor %}    
+<a href="/logout" style="color:white;">Logout</a>
+
+</body>
+</html>
