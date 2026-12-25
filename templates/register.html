@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - GTA 6 Contest</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #10101b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1c1c2b;
+            padding: 30px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 0 25px #000;
+        }
+        h1 {
+            text-align: center;
+            color: #00e5ff;
+        }
+        p {
+            text-align: center;
+            color: #ccc;
+        }
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #10101b;
+            color: white;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #00d9ff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        a {
+            display: block;
+            text-align: center;
+            color: #00e5ff;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GTA 6 CONTEST</h1>
+        <p>Create your contestant account</p>
+
+        <form action="/register" method="POST">
+            <input type="text" name="username"
+                   placeholder="Enter your username" required>
+
+            <input type="email" name="email"
+                   placeholder="Enter your email address" required>
+
+            <button type="submit">REGISTER NOW</button>
+        </form>
+
+        <a href="/">Back to Homepage</a>
+    </div>
+</body>
+</html>

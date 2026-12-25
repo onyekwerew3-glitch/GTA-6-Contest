@@ -91,12 +91,14 @@ def payment():
 @app.route("/")
 def home():
     return render_template("index.html")
-						
+									
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    if request.method == "GET":
+        return render_template("register.html")
     username = request.form.get("username", "").strip()
     email = request.form.get("email", "").strip()
-
+	
     if not username or not email:
         return "Please fill in all fields."
 
